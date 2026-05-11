@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { UserProfile, UserGoals } from '@/types';
-import { getStorageItem, setStorageItem, STORAGE_KEYS } from '@/lib/storage';
+import { getStorageItem, setStorageItem, removeStorageItem, STORAGE_KEYS } from '@/lib/storage';
 import { DEFAULT_GOALS } from '@/lib/constants';
 import { TextInput, NumberInput } from '@/components/ui/FormInput';
 import Button from '@/components/ui/Button';
@@ -14,7 +14,6 @@ import { downloadExport, importData } from '@/lib/export';
 import ConfirmDialog from '@/components/ui/ConfirmDialog';
 import { Download, Upload, Trash2 } from 'lucide-react';
 import { useRef } from 'react';
-import { STORAGE_KEYS, removeStorageItem } from '@/lib/storage';
 
 export default function SettingsPage() {
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -225,7 +224,7 @@ export default function SettingsPage() {
           message="すべての記録データ（体重・食事・運動・睡眠・水分）を削除します。この操作は元に戻せません。"
           confirmLabel="削除する"
           onConfirm={handleReset}
-          onCancel={() => setShowResetConfirm(false)}
+          onClose={() => setShowResetConfirm(false)}
         />
       </div>
     </PageTransition>
