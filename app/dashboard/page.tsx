@@ -10,11 +10,14 @@ import PageTransition from '@/components/ui/PageTransition';
 import { CardHeader } from '@/components/ui/Card';
 import Card from '@/components/ui/Card';
 import HealthScore from '@/components/dashboard/HealthScore';
+import AchievementList from '@/components/dashboard/AchievementList';
+import { getAchievements, Achievement } from '@/lib/achievements';
 import { Scale, UtensilsCrossed, Dumbbell, Moon, Droplets } from 'lucide-react';
 
 export default function DashboardPage() {
   const [score, setScore] = useState(0);
   const [scoreLabel, setScoreLabel] = useState('');
+  const [achievements, setAchievements] = useState<Achievement[]>([]);
   const [summary, setSummary] = useState({
     weight: '-- kg',
     calories: '0 kcal',
@@ -28,6 +31,7 @@ export default function DashboardPage() {
     setScore(healthScore);
     setScoreLabel(getHealthScoreLabel(healthScore));
     setSummary(getFormattedSummary());
+    setAchievements(getAchievements());
   }, []);
 
   const metrics = [
@@ -63,6 +67,8 @@ export default function DashboardPage() {
             </Card>
           ))}
         </div>
+
+        <AchievementList achievements={achievements} />
       </div>
     </PageTransition>
   );
