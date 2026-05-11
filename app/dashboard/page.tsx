@@ -11,6 +11,7 @@ import { CardHeader } from '@/components/ui/Card';
 import Card from '@/components/ui/Card';
 import HealthScore from '@/components/dashboard/HealthScore';
 import AchievementList from '@/components/dashboard/AchievementList';
+import WeeklyOverview from '@/components/dashboard/WeeklyOverview';
 import { getAchievements, Achievement } from '@/lib/achievements';
 import { Scale, UtensilsCrossed, Dumbbell, Moon, Droplets } from 'lucide-react';
 
@@ -67,6 +68,8 @@ export default function DashboardPage() {
             </Card>
           ))}
         </div>
+
+        <WeeklyOverview />
 
         <AchievementList achievements={achievements} />
       </div>
