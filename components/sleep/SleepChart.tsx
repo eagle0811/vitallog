@@ -54,7 +54,7 @@ export default function SleepChart({ records, goalHours }: SleepChartProps) {
                 border: '1px solid var(--border)',
                 borderRadius: '8px',
               }}
-              formatter={(value: number) => [`${value}時間`, '睡眠時間']}
+              formatter={(value) => [`${value}時間`, '睡眠時間']}
             />
             <Bar
               dataKey="hours"
