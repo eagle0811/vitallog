@@ -26,7 +26,7 @@ export default function Home() {
         </div>
 
         {/* Daily Summary Cards */}
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
           <SummaryCard
             icon={<Scale className="h-5 w-5 text-primary" />}
             label="体重"
@@ -64,7 +64,7 @@ export default function Home() {
           <h2 className="mb-3 text-lg font-semibold text-foreground">
             記録する
           </h2>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3">
             {[
               { href: '/weight', label: '体重を記録', icon: Scale, color: 'text-emerald-500' },
               { href: '/meals', label: '食事を記録', icon: UtensilsCrossed, color: 'text-orange-500' },
