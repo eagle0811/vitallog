@@ -14,6 +14,7 @@ import SummaryCard from '@/components/dashboard/SummaryCard';
 export default function Home() {
   const greeting = getGreeting();
   const [userName, setUserName] = useState('');
+  const [isLoaded, setIsLoaded] = useState(false);
   const [summary, setSummary] = useState({
     weight: '-- kg',
     calories: '0 kcal',
@@ -26,6 +27,7 @@ export default function Home() {
     setSummary(getFormattedSummary());
     const profile = getStorageItem<UserProfile>(STORAGE_KEYS.USER_PROFILE);
     if (profile?.name) setUserName(profile.name);
+    setIsLoaded(true);
   }, []);
 
   return (
@@ -47,7 +49,7 @@ export default function Home() {
         </div>
 
         {/* Daily Summary Cards */}
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
+        <div className={`grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5 transition-opacity duration-300 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}>
           <SummaryCard
             icon={<Scale className="h-5 w-5 text-emerald-500" />}
             label="体重"
