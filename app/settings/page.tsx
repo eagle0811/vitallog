@@ -208,6 +208,17 @@ export default function SettingsPage() {
           </div>
         </Card>
 
+        <Card>
+          <div className="text-center text-xs text-muted">
+            <p className="font-medium">VitalLog v1.0.0</p>
+            <p className="mt-1">Next.js + TypeScript + Tailwind CSS</p>
+            <p className="mt-1">データは{' '}
+              <span className="font-medium">localStorage</span> または{' '}
+              <span className="font-medium">Supabase</span> に保存されます
+            </p>
+          </div>
+        </Card>
+
         <ConfirmDialog
           isOpen={showResetConfirm}
           title="データの全削除"
