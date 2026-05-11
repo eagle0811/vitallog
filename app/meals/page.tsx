@@ -20,6 +20,7 @@ import MealForm from '@/components/meals/MealForm';
 import MealList from '@/components/meals/MealList';
 import CalorieProgress from '@/components/meals/CalorieProgress';
 import CalorieChart from '@/components/meals/CalorieChart';
+import NutritionChart from '@/components/meals/NutritionChart';
 import { showToast } from '@/components/ui/Toast';
 import { UtensilsCrossed, Plus } from 'lucide-react';
 
@@ -90,6 +91,7 @@ export default function MealsPage() {
           <>
             <CalorieProgress current={todayCalories} goal={calorieGoal} />
             <CalorieChart goal={calorieGoal} />
+            <NutritionChart meals={todayMeals} />
             <div>
               <h3 className="mb-3 text-sm font-semibold text-foreground">
                 今日の食事
