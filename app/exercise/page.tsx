@@ -21,6 +21,7 @@ import Modal from '@/components/ui/Modal';
 import Button from '@/components/ui/Button';
 import ExerciseForm from '@/components/exercise/ExerciseForm';
 import ExerciseList from '@/components/exercise/ExerciseList';
+import ExerciseChart from '@/components/exercise/ExerciseChart';
 import { showToast } from '@/components/ui/Toast';
 import { Dumbbell, Plus, Flame, Timer, Zap } from 'lucide-react';
 
@@ -124,6 +125,8 @@ export default function ExercisePage() {
                 </p>
               </Card>
             </div>
+
+            <ExerciseChart />
 
             <div className="rounded-xl border border-border bg-card p-4">
               <div className="mb-2 flex items-center justify-between text-sm">
