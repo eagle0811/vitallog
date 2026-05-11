@@ -20,6 +20,7 @@ import Modal from '@/components/ui/Modal';
 import Button from '@/components/ui/Button';
 import SleepForm from '@/components/sleep/SleepForm';
 import SleepList from '@/components/sleep/SleepList';
+import SleepChart from '@/components/sleep/SleepChart';
 import { showToast } from '@/components/ui/Toast';
 import { Moon, Plus, Clock, Star } from 'lucide-react';
 
@@ -121,6 +122,8 @@ export default function SleepPage() {
                 </p>
               </Card>
             </div>
+
+            <SleepChart records={records} goalHours={goalHours} />
 
             <div className="rounded-xl border border-border bg-card p-4">
               <div className="mb-2 flex items-center justify-between text-sm">
