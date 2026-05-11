@@ -10,8 +10,12 @@ import Card from '@/components/ui/Card';
 import { CardHeader } from '@/components/ui/Card';
 import PageTransition from '@/components/ui/PageTransition';
 import { showToast } from '@/components/ui/Toast';
+import { downloadExport, importData } from '@/lib/export';
+import { Download, Upload } from 'lucide-react';
+import { useRef } from 'react';
 
 export default function SettingsPage() {
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const [name, setName] = useState('');
   const [height, setHeight] = useState('');
   const [targetWeight, setTargetWeight] = useState('');
@@ -53,6 +57,25 @@ export default function SettingsPage() {
     setStorageItem(STORAGE_KEYS.USER_PROFILE, profile);
     setStorageItem(STORAGE_KEYS.USER_GOALS, profile.goals);
     showToast('success', '設定を保存しました');
+  };
+
+  const handleImport = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      const text = event.target?.result as string;
+      const success = importData(text);
+      if (success) {
+        showToast('success', 'データをインポートしました');
+        window.location.reload();
+      } else {
+        showToast('error', 'インポートに失敗しました');
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = '';
   };
 
   return (
@@ -126,6 +149,38 @@ export default function SettingsPage() {
         <Button onClick={handleSave} size="lg" className="w-full">
           設定を保存
         </Button>
+
+        <Card>
+          <h3 className="mb-4 font-semibold text-foreground">データ管理</h3>
+          <div className="flex gap-3">
+            <Button
+              variant="secondary"
+              onClick={() => {
+                downloadExport();
+                showToast('success', 'データをエクスポートしました');
+              }}
+              className="flex-1"
+            >
+              <Download className="h-4 w-4" />
+              エクスポート
+            </Button>
+            <Button
+              variant="ghost"
+              onClick={() => fileInputRef.current?.click()}
+              className="flex-1 border border-border"
+            >
+              <Upload className="h-4 w-4" />
+              インポート
+            </Button>
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept=".json"
+              className="hidden"
+              onChange={handleImport}
+            />
+          </div>
+        </Card>
       </div>
     </PageTransition>
   );
