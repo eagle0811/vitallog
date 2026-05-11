@@ -1,6 +1,9 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import { getGreeting } from '@/lib/date';
+import { getFormattedSummary } from '@/lib/dashboard';
+import { DEFAULT_GOALS } from '@/lib/constants';
 import { Activity, Scale, UtensilsCrossed, Dumbbell, Moon, Droplets, Plus } from 'lucide-react';
 import Link from 'next/link';
 import PageTransition from '@/components/ui/PageTransition';
@@ -8,6 +11,17 @@ import SummaryCard from '@/components/dashboard/SummaryCard';
 
 export default function Home() {
   const greeting = getGreeting();
+  const [summary, setSummary] = useState({
+    weight: '-- kg',
+    calories: '0 kcal',
+    exercise: '0分',
+    sleep: '-- 時間',
+    water: '0 ml',
+  });
+
+  useEffect(() => {
+    setSummary(getFormattedSummary());
+  }, []);
 
   return (
     <PageTransition>
@@ -28,34 +42,31 @@ export default function Home() {
         {/* Daily Summary Cards */}
         <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
           <SummaryCard
-            icon={<Scale className="h-5 w-5 text-primary" />}
+            icon={<Scale className="h-5 w-5 text-emerald-500" />}
             label="体重"
-            value="-- kg"
-            subtext="未記録"
+            value={summary.weight}
           />
           <SummaryCard
-            icon={<UtensilsCrossed className="h-5 w-5 text-primary" />}
+            icon={<UtensilsCrossed className="h-5 w-5 text-orange-500" />}
             label="カロリー"
-            value="0 kcal"
-            subtext="目標: 2000 kcal"
+            value={summary.calories}
+            subtext={`目標: ${DEFAULT_GOALS.dailyCalories} kcal`}
           />
           <SummaryCard
-            icon={<Dumbbell className="h-5 w-5 text-primary" />}
+            icon={<Dumbbell className="h-5 w-5 text-blue-500" />}
             label="運動"
-            value="0 分"
-            subtext="未記録"
+            value={summary.exercise}
           />
           <SummaryCard
-            icon={<Moon className="h-5 w-5 text-primary" />}
+            icon={<Moon className="h-5 w-5 text-indigo-500" />}
             label="睡眠"
-            value="-- 時間"
-            subtext="未記録"
+            value={summary.sleep}
           />
           <SummaryCard
-            icon={<Droplets className="h-5 w-5 text-primary" />}
+            icon={<Droplets className="h-5 w-5 text-cyan-500" />}
             label="水分"
-            value="0 ml"
-            subtext="目標: 2000 ml"
+            value={summary.water}
+            subtext={`目標: ${DEFAULT_GOALS.dailyWaterMl} ml`}
           />
         </div>
 
