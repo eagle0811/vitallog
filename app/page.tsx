@@ -4,6 +4,8 @@ import { useEffect, useState } from 'react';
 import { getGreeting } from '@/lib/date';
 import { getFormattedSummary } from '@/lib/dashboard';
 import { DEFAULT_GOALS } from '@/lib/constants';
+import { getStorageItem, STORAGE_KEYS } from '@/lib/storage';
+import { UserProfile } from '@/types';
 import { Activity, Scale, UtensilsCrossed, Dumbbell, Moon, Droplets, Plus } from 'lucide-react';
 import Link from 'next/link';
 import PageTransition from '@/components/ui/PageTransition';
@@ -11,6 +13,7 @@ import SummaryCard from '@/components/dashboard/SummaryCard';
 
 export default function Home() {
   const greeting = getGreeting();
+  const [userName, setUserName] = useState('');
   const [summary, setSummary] = useState({
     weight: '-- kg',
     calories: '0 kcal',
@@ -21,6 +24,8 @@ export default function Home() {
 
   useEffect(() => {
     setSummary(getFormattedSummary());
+    const profile = getStorageItem<UserProfile>(STORAGE_KEYS.USER_PROFILE);
+    if (profile?.name) setUserName(profile.name);
   }, []);
 
   return (
@@ -32,7 +37,9 @@ export default function Home() {
             <Activity className="h-8 w-8 text-primary" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold text-foreground">{greeting}</h1>
+            <h1 className="text-2xl font-bold text-foreground">
+              {userName ? `${userName}さん、${greeting}` : greeting}
+            </h1>
             <p className="text-sm text-muted">
               今日の健康状態をチェックしましょう
             </p>
