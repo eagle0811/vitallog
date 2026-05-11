@@ -17,7 +17,15 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: 'VitalLog - 健康管理アプリ',
-  description: 'あなたの健康を記録・管理するアプリ',
+  description:
+    '体重、食事、運動、睡眠、水分を一元管理する健康トラッキングアプリ',
+  keywords: ['健康', '体重管理', '食事記録', '運動記録', 'ヘルスケア'],
+  openGraph: {
+    title: 'VitalLog - 健康管理アプリ',
+    description:
+      '体重、食事、運動、睡眠、水分を一元管理する健康トラッキングアプリ',
+    type: 'website',
+  },
 };
 
 export default function RootLayout({
