@@ -14,6 +14,7 @@ import { CardHeader } from '@/components/ui/Card';
 import EmptyState from '@/components/ui/EmptyState';
 import Button from '@/components/ui/Button';
 import WaterProgress from '@/components/water/WaterProgress';
+import WaterChart from '@/components/water/WaterChart';
 import { showToast } from '@/components/ui/Toast';
 import { Droplets, Trash2 } from 'lucide-react';
 
@@ -53,6 +54,8 @@ export default function WaterPage() {
         />
 
         <WaterProgress current={todayTotal} goal={goal} />
+
+        <WaterChart goal={goal} />
 
         <div>
           <h3 className="mb-3 text-center text-sm font-semibold text-foreground">
