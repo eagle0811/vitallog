@@ -19,6 +19,7 @@ import WeightForm from '@/components/weight/WeightForm';
 import WeightList from '@/components/weight/WeightList';
 import WeightChart from '@/components/weight/WeightChart';
 import WeightStats from '@/components/weight/WeightStats';
+import BodyFatChart from '@/components/weight/BodyFatChart';
 import { showToast } from '@/components/ui/Toast';
 import { Scale, Plus } from 'lucide-react';
 
@@ -92,6 +93,7 @@ export default function WeightPage() {
               records={records}
               goalWeight={profile?.goals?.targetWeight}
             />
+            <BodyFatChart records={records} />
             <div>
               <h3 className="mb-3 text-sm font-semibold text-foreground">
                 記録履歴
