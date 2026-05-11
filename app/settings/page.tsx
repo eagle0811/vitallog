@@ -11,11 +11,14 @@ import { CardHeader } from '@/components/ui/Card';
 import PageTransition from '@/components/ui/PageTransition';
 import { showToast } from '@/components/ui/Toast';
 import { downloadExport, importData } from '@/lib/export';
-import { Download, Upload } from 'lucide-react';
+import ConfirmDialog from '@/components/ui/ConfirmDialog';
+import { Download, Upload, Trash2 } from 'lucide-react';
 import { useRef } from 'react';
+import { STORAGE_KEYS, removeStorageItem } from '@/lib/storage';
 
 export default function SettingsPage() {
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const [showResetConfirm, setShowResetConfirm] = useState(false);
   const [name, setName] = useState('');
   const [height, setHeight] = useState('');
   const [targetWeight, setTargetWeight] = useState('');
@@ -76,6 +79,19 @@ export default function SettingsPage() {
     };
     reader.readAsText(file);
     e.target.value = '';
+  };
+
+  const handleReset = () => {
+    const dataKeys = [
+      STORAGE_KEYS.WEIGHT_RECORDS,
+      STORAGE_KEYS.MEAL_RECORDS,
+      STORAGE_KEYS.EXERCISE_RECORDS,
+      STORAGE_KEYS.SLEEP_RECORDS,
+      STORAGE_KEYS.WATER_RECORDS,
+    ];
+    dataKeys.forEach(removeStorageItem);
+    showToast('success', 'すべての記録データを削除しました');
+    setShowResetConfirm(false);
   };
 
   return (
@@ -180,7 +196,26 @@ export default function SettingsPage() {
               onChange={handleImport}
             />
           </div>
+          <div className="mt-4 border-t border-border pt-4">
+            <Button
+              variant="danger"
+              onClick={() => setShowResetConfirm(true)}
+              className="w-full"
+            >
+              <Trash2 className="h-4 w-4" />
+              すべての記録データを削除
+            </Button>
+          </div>
         </Card>
+
+        <ConfirmDialog
+          isOpen={showResetConfirm}
+          title="データの全削除"
+          message="すべての記録データ（体重・食事・運動・睡眠・水分）を削除します。この操作は元に戻せません。"
+          confirmLabel="削除する"
+          onConfirm={handleReset}
+          onCancel={() => setShowResetConfirm(false)}
+        />
       </div>
     </PageTransition>
   );
